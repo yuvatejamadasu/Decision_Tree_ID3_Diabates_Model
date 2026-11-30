@@ -1,0 +1,2240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediPredict | Diabetes Prediction</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        :root {
+
+            --primary: #0F172A;
+
+            --secondary: #0F766E;
+
+            --accent: #14B8A6;
+
+            --background: #F1F5F9;
+
+            --white: #FFFFFF;
+
+            --text: #1E293B;
+
+            --muted: #64748B;
+
+            --border: #E2E8F0;
+
+            --success: #15803D;
+
+            --warning: #D97706;
+
+            --danger: #DC2626;
+
+        }
+
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: var(--background);
+
+            color: var(--text);
+
+            min-height: 100vh;
+
+        }
+
+
+        button,
+        input,
+        select {
+
+            font-family: inherit;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            background: var(--white);
+
+            border-bottom: 1px solid var(--border);
+
+            padding: 18px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .logo-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 12px;
+
+            background: var(--secondary);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+        }
+
+
+        .logo h2 {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: var(--primary);
+
+        }
+
+
+        .logo p {
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+            margin-top: 3px;
+
+        }
+
+
+        .status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--success);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            background: #22C55E;
+
+            border-radius: 50%;
+
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+        ========================================= */
+
+        .container {
+
+            max-width: 1250px;
+
+            margin: 40px auto;
+
+            padding: 0 25px;
+
+        }
+
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .hero {
+
+            background: linear-gradient(
+
+                120deg,
+
+                #0F172A,
+
+                #134E4A
+
+            );
+
+            border-radius: 22px;
+
+            padding: 40px;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+            overflow: hidden;
+
+        }
+
+
+        .hero-content {
+
+            max-width: 700px;
+
+        }
+
+
+        .hero-tag {
+
+            display: inline-block;
+
+            background: rgba(20, 184, 166, 0.18);
+
+            color: #5EEAD4;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: 34px;
+
+            line-height: 1.3;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero p {
+
+            font-size: 14px;
+
+            color: #CBD5E1;
+
+            line-height: 1.8;
+
+        }
+
+
+        .hero-icon {
+
+            font-size: 100px;
+
+            opacity: 0.9;
+
+        }
+
+
+        /* =========================================
+           DASHBOARD GRID
+        ========================================= */
+
+        .dashboard {
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr;
+
+            gap: 25px;
+
+            align-items: start;
+
+        }
+
+
+        .card {
+
+            background: var(--white);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 28px;
+
+            box-shadow: 0 5px 20px rgba(
+
+                15,
+
+                23,
+
+                42,
+
+                0.03
+
+            );
+
+        }
+
+
+        .card-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card-header h2 {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+        }
+
+
+        .card-header p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-top: 7px;
+
+        }
+
+
+        .card-badge {
+
+            background: #CCFBF1;
+
+            color: #115E59;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .form-group label {
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+            color: #334155;
+
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 0 14px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            background: #F8FAFC;
+
+            color: var(--text);
+
+            transition: 0.2s;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: var(--accent);
+
+            box-shadow: 0 0 0 3px rgba(
+
+                20,
+
+                184,
+
+                166,
+
+                0.12
+
+            );
+
+            background: white;
+
+        }
+
+
+        .form-group small {
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+            margin-top: 7px;
+
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .button-group {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 28px;
+
+        }
+
+
+        .btn {
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 15px 20px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .btn-primary {
+
+            flex: 1;
+
+            background: var(--secondary);
+
+            color: white;
+
+        }
+
+
+        .btn-primary:hover {
+
+            background: #115E59;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .btn-secondary {
+
+            background: #F1F5F9;
+
+            color: var(--text);
+
+            border: 1px solid var(--border);
+
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #E2E8F0;
+
+        }
+
+
+        .btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+        }
+
+
+        /* =========================================
+           RESULT PANEL
+        ========================================= */
+
+        .result-card {
+
+            min-height: 400px;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .result-placeholder {
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 25px 10px;
+
+        }
+
+
+        .result-icon {
+
+            width: 100px;
+
+            height: 100px;
+
+            border-radius: 50%;
+
+            background: #CCFBF1;
+
+            color: var(--secondary);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 48px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .result-placeholder h3 {
+
+            font-size: 20px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .result-placeholder p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            max-width: 300px;
+
+        }
+
+
+        .result-content {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 20px 0;
+
+        }
+
+
+        .result-content.show {
+
+            display: block;
+
+        }
+
+
+        .result-status {
+
+            display: inline-block;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .result-status.no-diabetes {
+
+            background: #DCFCE7;
+
+            color: #166534;
+
+        }
+
+
+        .result-status.pred iabetes {
+
+            background: #FEF3C7;
+
+            color: #92400E;
+
+        }
+
+
+        .result-status.diabetes {
+
+            background: #FEE2E2;
+
+            color: #991B1B;
+
+        }
+
+
+        .result-content h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .result-content p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .result-note {
+
+            margin-top: 25px;
+
+            background: #F8FAFC;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            text-align: left;
+
+            font-size: 12px;
+
+            color: var(--muted);
+
+            line-height: 1.7;
+
+        }
+
+
+        .result-note strong {
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================================
+           ERROR MESSAGE
+        ========================================= */
+
+        .error-message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            background: #FEE2E2;
+
+            color: #991B1B;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+        }
+
+
+        .error-message.show {
+
+            display: block;
+
+        }
+
+
+        /* =========================================
+           INFORMATION SECTION
+        ========================================= */
+
+        .info-section {
+
+            margin-top: 30px;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            border: 1px solid var(--border);
+
+        }
+
+
+        .info-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .info-card p {
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+            color: var(--muted);
+
+        }
+
+
+        .info-number {
+
+            color: var(--secondary);
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =========================================
+           DEVELOPER SECTION
+        ========================================= */
+
+        .developer-section {
+
+            margin-top: 35px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 25px 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+        }
+
+
+        .developer-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+        }
+
+
+        .developer-avatar {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 16px;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #0F766E,
+
+                #14B8A6
+
+            );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+        }
+
+
+        .developer-info h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .developer-info p {
+
+            font-size: 12px;
+
+            color: var(--muted);
+
+        }
+
+
+        .developer-badge {
+
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 5px 10px;
+
+            border-radius: 6px;
+
+            background: #CCFBF1;
+
+            color: #115E59;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+        }
+
+
+        .developer-button {
+
+            background: var(--primary);
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 10px;
+
+            border: 2px solid var(--accent);
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow: 0 0 0 4px rgba(
+
+                20,
+
+                184,
+
+                166,
+
+                0.08
+
+            );
+
+        }
+
+
+        .developer-button:hover {
+
+            background: var(--secondary);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 0 20px rgba(
+
+                20,
+
+                184,
+
+                166,
+
+                0.35
+
+            );
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+        }
+
+
+        footer strong {
+
+            color: var(--secondary);
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .dashboard {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .hero-icon {
+
+                font-size: 70px;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                padding: 15px 20px;
+
+            }
+
+            .container {
+
+                margin: 25px auto;
+
+                padding: 0 15px;
+
+            }
+
+            .hero {
+
+                padding: 25px;
+
+            }
+
+            .hero h1 {
+
+                font-size: 25px;
+
+            }
+
+            .hero-icon {
+
+                display: none;
+
+            }
+
+            .card {
+
+                padding: 20px;
+
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .info-section {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .developer-section {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+            .developer-button {
+
+                width: 100%;
+
+            }
+
+            .status {
+
+                font-size: 11px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            +
+
+        </div>
+
+        <div>
+
+            <h2>MediPredict</h2>
+
+            <p>AI Healthcare Intelligence</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="status">
+
+        <span class="status-dot"></span>
+
+        AI System Active
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+
+                DECISION TREE · ID3 · ENTROPY
+
+            </span>
+
+            <h1>
+
+                Intelligent Diabetes<br>
+
+                Prediction System
+
+            </h1>
+
+            <p>
+
+                Analyze health parameters using a trained
+
+                Decision Tree machine learning model.
+
+                Enter your health information to generate
+
+                a model-based classification.
+
+            </p>
+
+        </div>
+
+
+        <div class="hero-icon">
+
+            ♡
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+
+        <!-- INPUT FORM -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Health Assessment</h2>
+
+                    <p>
+
+                        Enter the required health parameters
+
+                    </p>
+
+                </div>
+
+
+                <span class="card-badge">
+
+                    6 FEATURES
+
+                </span>
+
+            </div>
+
+
+
+            <form id="predictionForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- AGE -->
+
+                    <div class="form-group">
+
+                        <label for="age">
+
+                            Age
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            id="age"
+
+                            name="Age"
+
+                            min="1"
+
+                            max="120"
+
+                            step="1"
+
+                            placeholder="Enter your age"
+
+                            required
+
+                        >
+
+                        <small>
+
+                            Age in years
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- GENDER -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+
+                            Gender
+
+                        </label>
+
+                        <select
+
+                            id="gender"
+
+                            name="Gender"
+
+                            required
+
+                        >
+
+                            <option value="">
+
+                                Select gender
+
+                            </option>
+
+                            <option value="0">
+
+                                Female
+
+                            </option>
+
+                            <option value="1">
+
+                                Male
+
+                            </option>
+
+                        </select>
+
+                        <small>
+
+                            Female = 0, Male = 1
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- BMI -->
+
+                    <div class="form-group">
+
+                        <label for="bmi">
+
+                            Body Mass Index (BMI)
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            id="bmi"
+
+                            name="Bmi"
+
+                            min="5"
+
+                            max="100"
+
+                            step="0.01"
+
+                            placeholder="e.g. 24.50"
+
+                            required
+
+                        >
+
+                        <small>
+
+                            Body mass index
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- SYSTOLIC BP -->
+
+                    <div class="form-group">
+
+                        <label for="systolic">
+
+                            Systolic Blood Pressure
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            id="systolic"
+
+                            name="Systolic_Bp"
+
+                            min="40"
+
+                            max="300"
+
+                            step="0.01"
+
+                            placeholder="e.g. 120"
+
+                            required
+
+                        >
+
+                        <small>
+
+                            Upper blood pressure (mmHg)
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- DIASTOLIC BP -->
+
+                    <div class="form-group">
+
+                        <label for="diastolic">
+
+                            Diastolic Blood Pressure
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            id="diastolic"
+
+                            name="Diastolic_Bp"
+
+                            min="20"
+
+                            max="200"
+
+                            step="0.01"
+
+                            placeholder="e.g. 80"
+
+                            required
+
+                        >
+
+                        <small>
+
+                            Lower blood pressure (mmHg)
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- HBA1C -->
+
+                    <div class="form-group">
+
+                        <label for="hba1c">
+
+                            HbA1c Level
+
+                        </label>
+
+                        <input
+
+                            type="number"
+
+                            id="hba1c"
+
+                            name="Hba1c_level"
+
+                            min="1"
+
+                            max="30"
+
+                            step="0.01"
+
+                            placeholder="e.g. 5.7"
+
+                            required
+
+                        >
+
+                        <small>
+
+                            Glycated hemoglobin level
+
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+
+                    <button
+
+                        type="submit"
+
+                        class="btn btn-primary"
+
+                        id="predictButton"
+
+                    >
+
+                        Predict Diabetes →
+
+                    </button>
+
+
+                    <button
+
+                        type="reset"
+
+                        class="btn btn-secondary"
+
+                    >
+
+                        Reset
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+
+            <!-- ERROR -->
+
+            <div
+
+                class="error-message"
+
+                id="errorMessage"
+
+            ></div>
+
+
+        </div>
+
+
+
+        <!-- RESULT PANEL -->
+
+        <div class="card result-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Prediction Result</h2>
+
+                    <p>
+
+                        Your model classification
+
+                    </p>
+
+                </div>
+
+
+                <span class="card-badge">
+
+                    AI RESULT
+
+                </span>
+
+            </div>
+
+
+
+            <!-- DEFAULT PLACEHOLDER -->
+
+            <div
+
+                class="result-placeholder"
+
+                id="resultPlaceholder"
+
+            >
+
+                <div class="result-icon">
+
+                    ♡
+
+                </div>
+
+
+                <h3>Ready for Assessment</h3>
+
+
+                <p>
+
+                    Enter your health information
+
+                    and click the prediction button
+
+                    to see your result.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- RESULT CONTENT -->
+
+            <div
+
+                class="result-content"
+
+                id="resultContent"
+
+            >
+
+
+                <span
+
+                    class="result-status"
+
+                    id="resultStatus"
+
+                >
+
+                </span>
+
+
+                <h2 id="resultTitle"></h2>
+
+
+                <p id="resultDescription"></p>
+
+
+
+                <div class="result-note">
+
+                    <strong>Important Medical Notice</strong>
+
+                    <br><br>
+
+                    This prediction is generated by a
+
+                    machine learning model. It is not
+
+                    a medical diagnosis. Consult a
+
+                    qualified healthcare professional
+
+                    for medical advice and testing.
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- INFORMATION CARDS -->
+
+    <section class="info-section">
+
+
+        <div class="info-card">
+
+            <div class="info-number">
+
+                01
+
+            </div>
+
+            <h3>Machine Learning Model</h3>
+
+            <p>
+
+                Uses your trained Decision Tree
+
+                ID3 algorithm with Entropy to
+
+                classify diabetes status.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="info-number">
+
+                02
+
+            </div>
+
+            <h3>Health Parameters</h3>
+
+            <p>
+
+                Evaluates age, gender, BMI,
+
+                systolic BP, diastolic BP,
+
+                and HbA1c levels.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="info-number">
+
+                03
+
+            </div>
+
+            <h3>Instant Prediction</h3>
+
+            <p>
+
+                Generates a classification
+
+                using your saved model
+
+                through the Flask backend.
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- DEVELOPER SECTION -->
+
+    <section class="developer-section">
+
+
+        <div class="developer-left">
+
+
+            <div class="developer-avatar">
+
+                YT
+
+            </div>
+
+
+            <div class="developer-info">
+
+
+                <h3>
+
+                    M. Yuva Teja
+
+                </h3>
+
+
+                <p>
+
+                    Software Developer |
+
+                    Machine Learning Enthusiast
+
+                </p>
+
+
+                <span class="developer-badge">
+
+                    ✦ PROJECT DEVELOPER
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <button
+
+            class="developer-button"
+
+            onclick="showDeveloper()"
+
+        >
+
+            Developed by M. Yuva Teja ↗
+
+        </button>
+
+
+    </section>
+
+
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+
+    <p>
+
+        © 2026 MediPredict.
+
+        Developed by
+
+        <strong>M. Yuva Teja</strong>
+
+    </p>
+
+
+    <p>
+
+        Decision Tree ID3 · Entropy · Flask · Machine Learning
+
+    </p>
+
+
+    <p>
+
+        This application is for educational
+
+        and informational purposes only.
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+    // =========================================
+    // PREDICTION FORM
+    // =========================================
+
+    const predictionForm = document.getElementById(
+
+        "predictionForm"
+
+    );
+
+
+    const predictButton = document.getElementById(
+
+        "predictButton"
+
+    );
+
+
+    const errorMessage = document.getElementById(
+
+        "errorMessage"
+
+    );
+
+
+    const resultPlaceholder = document.getElementById(
+
+        "resultPlaceholder"
+
+    );
+
+
+    const resultContent = document.getElementById(
+
+        "resultContent"
+
+    );
+
+
+    const resultStatus = document.getElementById(
+
+        "resultStatus"
+
+    );
+
+
+    const resultTitle = document.getElementById(
+
+        "resultTitle"
+
+    );
+
+
+    const resultDescription = document.getElementById(
+
+        "resultDescription"
+
+    );
+
+
+
+    // =========================================
+    // FORM SUBMISSION
+    // =========================================
+
+    predictionForm.addEventListener(
+
+        "submit",
+
+        async function (event) {
+
+
+            event.preventDefault();
+
+
+            errorMessage.classList.remove("show");
+
+
+            predictButton.disabled = true;
+
+
+            predictButton.textContent = "Analyzing...";
+
+
+            try {
+
+
+                // Collect form data
+
+                const formData = {
+
+                    Age: Number(
+
+                        document.getElementById("age").value
+
+                    ),
+
+
+                    Gender: Number(
+
+                        document.getElementById("gender").value
+
+                    ),
+
+
+                    Bmi: Number(
+
+                        document.getElementById("bmi").value
+
+                    ),
+
+
+                    Systolic_Bp: Number(
+
+                        document.getElementById("systolic").value
+
+                    ),
+
+
+                    Diastolic_Bp: Number(
+
+                        document.getElementById("diastolic").value
+
+                    ),
+
+
+                    Hba1c_level: Number(
+
+                        document.getElementById("hba1c").value
+
+                    )
+
+                };
+
+
+
+                // Send data to Flask backend
+
+                const response = await fetch(
+
+                    "/predict",
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json"
+
+                        },
+
+                        body: JSON.stringify(formData)
+
+                    }
+
+                );
+
+
+
+                const data = await response.json();
+
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+
+                        data.message ||
+
+                        "Unable to generate prediction."
+
+                    );
+
+                }
+
+
+
+                // Display prediction
+
+                displayResult(data);
+
+
+
+            }
+
+            catch (error) {
+
+
+                errorMessage.textContent = error.message;
+
+
+                errorMessage.classList.add("show");
+
+
+            }
+
+            finally {
+
+
+                predictButton.disabled = false;
+
+
+                predictButton.textContent =
+
+                    "Predict Diabetes →";
+
+
+            }
+
+
+        }
+
+    );
+
+
+
+    // =========================================
+    // DISPLAY RESULT
+    // =========================================
+
+    function displayResult(data) {
+
+
+        resultPlaceholder.style.display = "none";
+
+
+        resultContent.classList.add("show");
+
+
+        resultStatus.className = "result-status";
+
+
+        resultTitle.textContent = data.prediction_label;
+
+
+        resultDescription.textContent = data.description;
+
+
+
+        if (data.prediction === 0) {
+
+
+            resultStatus.textContent = "NO DIABETES";
+
+
+            resultStatus.classList.add("no-diabetes");
+
+
+        }
+
+
+        else if (data.prediction === 1) {
+
+
+            resultStatus.textContent = "PREDIABETES";
+
+
+            resultStatus.classList.add("pred iabetes");
+
+
+        }
+
+
+        else {
+
+
+            resultStatus.textContent = "DIABETES";
+
+
+            resultStatus.classList.add("diabetes");
+
+
+        }
+
+
+    }
+
+
+
+    // =========================================
+    // RESET FORM
+    // =========================================
+
+    predictionForm.addEventListener(
+
+        "reset",
+
+        function () {
+
+
+            resultPlaceholder.style.display = "flex";
+
+
+            resultContent.classList.remove("show");
+
+
+            errorMessage.classList.remove("show");
+
+
+        }
+
+    );
+
+
+
+    // =========================================
+    // DEVELOPER BUTTON
+    // =========================================
+
+    function showDeveloper() {
+
+
+        alert(
+
+            "This Diabetes Prediction System was developed by M. Yuva Teja using Python, Flask, HTML, CSS, JavaScript, and the Decision Tree ID3 Entropy algorithm."
+
+        );
+
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>
+
